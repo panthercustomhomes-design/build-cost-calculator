@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Texas Build Cost Estimator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Texas Build Cost Estimator</h1>
+        <p>
+          Estimate build cost per square foot for a home project in Texas.
+          Adjust project details to get a low, mid, and high budget range.
+        </p>
+      </header>
+
+      <form id="estimator-form" class="card">
+        <div class="grid">
+          <label>
+            Region
+            <select id="region" required>
+              <option value="dallas">Dallas–Fort Worth</option>
+              <option value="houston">Houston Metro</option>
+              <option value="austin">Austin Metro</option>
+              <option value="san-antonio">San Antonio</option>
+              <option value="rural">Rural Texas</option>
+            </select>
+          </label>
+
+          <label>
+            Build quality
+            <select id="quality" required>
+              <option value="standard">Standard</option>
+              <option value="upgraded">Upgraded</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </label>
+
+          <label>
+            Total square footage
+            <input id="sqft" type="number" min="300" step="10" value="2000" required />
+          </label>
+
+          <label>
+            Stories
+            <select id="stories" required>
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+
+          <label>
+            Garage
+            <select id="garage" required>
+              <option value="none">None</option>
+              <option value="1">1-car</option>
+              <option value="2" selected>2-car</option>
+              <option value="3">3-car</option>
+            </select>
+          </label>
+
+          <label>
+            Land cost included?
+            <select id="land" required>
+              <option value="false" selected>No</option>
+              <option value="true">Yes</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit">Estimate cost</button>
+      </form>
+
+      <section id="results" class="card results" aria-live="polite">
+        <h2>Estimated budget</h2>
+        <p class="hint">Fill out the form and click “Estimate cost”.</p>
+      </section>
+
+      <footer>
+        <small>
+          This is a planning tool only and not a contractor quote. Verify pricing with local builders and current material/labor rates.
+        </small>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
